@@ -1,6 +1,8 @@
 
 import type { Camper } from "@/src/types/camper"
 import Image from "next/image"
+import Link from "next/link"
+
 interface CamperProps{
     camper: Camper
 }
@@ -17,7 +19,8 @@ export default function CamperCard({camper}: CamperProps) {
             <p>{camper.description}</p>
             <p>{camper.engine}</p>
             <p>{camper.transmission}</p>
-            <p>{ camper.form}</p>
-        </li>
+            <p>{camper.form}</p>
+                <Link href={`/catalog/${camper.id}`}>Show more</Link>
+            </li>
     )
 }
