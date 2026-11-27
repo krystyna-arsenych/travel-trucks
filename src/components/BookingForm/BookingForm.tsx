@@ -16,11 +16,13 @@ export default function BookingForm() {
     })
     const handleSubmit = (e:React.SubmitEvent<HTMLFormElement>) => {
         e.preventDefault()
-        const formData = new FormData(e.currentTarget)
+        const form = e.currentTarget
+        const formData = new FormData(form)
         const name = String(formData.get('name')?? "")
         const email = String(formData.get('email') ?? "")
 
-        mutate({ name, email })
+        mutate({ name, email },
+            { onSuccess: () => form.reset() })
         
     }
    
@@ -30,7 +32,9 @@ export default function BookingForm() {
             <p>Stay connected! We are always ready to help you.</p>
             <input type="text" name="name" required placeholder="Name*"/>
             <input type="email" name="email" required placeholder="Email*"/>
-            <button type="submit">Send</button>
+            <button type="submit" disabled={isPending}>Send</button>
+            {isSuccess && data && <p>{data.message}</p>}
+            {isError && <p>Something went wrong. Please try again.</p>}
         </form>
     )
 }
