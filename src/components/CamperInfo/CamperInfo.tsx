@@ -2,10 +2,13 @@
 
 import { useParams } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { getCamperById } from "@/src/lib/api";
+import Image from "next/image";
 
 export default function CamperInfo() {
     const { camperId } = useParams<{ camperId: string }>()
+    const [image, setImage] = useState(0)
 
     const { data, isError, isLoading } = useQuery({
         queryKey: ['camper', camperId],
@@ -19,7 +22,14 @@ export default function CamperInfo() {
         <>
             {isLoading && <p>Loading</p>}
             {isError && <p>Error</p>}
-            {data && <div><h1>{data.name}</h1>
+            {data && <div>
+                <div>
+                    <Image src={data.gallery[image].original} alt={data.name} width={638} height={505}/>
+                    <ul> {data.gallery.map((item, index) => (<li key={item.id}>
+                       <button type="button" onClick = {()=>setImage(index)}> <Image src={item.thumb} alt={data.name} width={136} height={144} /></button></li>))}
+                    </ul>
+                </div>
+                <h1>{data.name}</h1>
                 <div>
                 <p>{data.rating} ({data.totalReviews} Reviews)</p>
                     <p>{data.location}</p>
