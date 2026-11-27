@@ -54,3 +54,12 @@ export interface CamperDetails {
   gallery: GalleryImage[];
   totalReviews: number;
 }
+
+export interface CamperReview {
+  id: string;
+  camperId: string;
+  reviewer_name: string;
+  reviewer_rating: number;
+  comment: string;
+  createdAt: string;
+}
