@@ -63,3 +63,12 @@ export interface CamperReview {
   comment: string;
   createdAt: string;
 }
+
+export interface Booking {
+  name: string;
+  email: string;
+}
+
+export interface BookingResponse {
+  message: string;
+}
