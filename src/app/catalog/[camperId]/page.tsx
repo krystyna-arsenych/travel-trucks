@@ -1,4 +1,5 @@
+import CamperInfo from "@/src/components/CamperInfo/CamperInfo"
 
-export default function Detail() {
-    return<h1>CatalogId</h1>
+export default function CamperPage() {
+    return <CamperInfo/>
 }
