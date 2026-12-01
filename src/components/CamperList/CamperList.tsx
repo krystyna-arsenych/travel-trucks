@@ -123,7 +123,7 @@ export default function CamperList() {
           
       {isLoading && <p>Loading...</p>}
       {isError && <p>Something went wrong</p>}
-      
+      {!isError && !isLoading && campers.length===0 && <p>No campers found</p>}
           <ul>
         {campers.map((camper) => (
           <CamperCard key={camper.id} camper={camper}></CamperCard>

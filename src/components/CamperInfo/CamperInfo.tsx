@@ -22,6 +22,7 @@ export default function CamperInfo() {
         <>
             {isLoading && <p>Loading</p>}
             {isError && <p>Error</p>}
+            
             {data && <div>
                 <div>
                     <Image src={data.gallery[image].original} alt={data.name} width={638} height={505}/>
