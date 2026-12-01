@@ -2,6 +2,7 @@
 import type { Camper } from "@/src/types/camper"
 import Image from "next/image"
 import Link from "next/link"
+import { formLabels, capitalize } from "@/src/lib/labels"
 
 interface CamperProps{
     camper: Camper
@@ -17,10 +18,10 @@ export default function CamperCard({camper}: CamperProps) {
             <p>{ camper.totalReviews}</p>
             <p>{camper.location}</p>
             <p>{camper.description}</p>
-            <p>{camper.engine}</p>
-            <p>{camper.transmission}</p>
-            <p>{camper.form}</p>
-                <Link href={`/catalog/${camper.id}`} target="_blank">Show more</Link>
+            <p>{capitalize(camper.engine)}</p>
+            <p>{capitalize(camper.transmission)}</p>
+            <p>{formLabels[camper.form]}</p>
+                <Link href={`/catalog/${camper.id}`} target="_blank" rel="noopener noreferrer">Show more</Link>
             </li>
     )
 }

@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { getCamperById } from "@/src/lib/api";
 import Image from "next/image";
+import { formLabels, capitalize } from "@/src/lib/labels";
 
 export default function CamperInfo() {
     const { camperId } = useParams<{ camperId: string }>()
@@ -38,18 +39,18 @@ export default function CamperInfo() {
                 <h2>€{data.price.toFixed(2)}</h2>
                 <p>{data.description}</p>
                 <h2>Vehicle details</h2>
-                <ul><li>{data.transmission}</li>
+                <ul><li>{capitalize(data.transmission)}</li>
                         {data.amenities.map((item) => (
-                            <li key={item}>{item}</li>
+                            <li key={item}>{capitalize(item)}</li>
                     ))}
-                    <li>{data.engine}</li>
+                    <li>{capitalize(data.engine)}</li>
                     </ul>
-                <ul><li>Form {data.form}</li>
-                    <li>Length {data.length}</li>
-                    <li>Width {data.width}</li>
-                    <li>Height {data.height}</li>
-                    <li>Tank {data.tank}</li>
-                    <li>Consumption {data.consumption}</li></ul>
+                <ul><li>Form: {formLabels[data.form] ?? data.form}</li>
+                    <li>Length: {data.length}</li>
+                    <li>Width: {data.width}</li>
+                    <li>Height: {data.height}</li>
+                    <li>Tank: {data.tank}</li>
+                    <li>Consumption: {data.consumption}</li></ul>
             </div>}
         </>
     )  
