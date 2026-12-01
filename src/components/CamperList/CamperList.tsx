@@ -4,6 +4,7 @@ import { getCampers } from "@/src/lib/api";
 import CamperCard from "../CamperCard/CamperCard";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import css from "./CamperList.module.css";
 
 const initialFilters = {
      location: "",
@@ -62,69 +63,91 @@ export default function CamperList() {
   const campers = data?.pages.flatMap((page) => page.campers) ?? [];
 
   return (
-    <div>
+    <div className={css.container}>
       
-      <form onSubmit={handleSubmit}>
-        <input type="text" name="location" />
-        <h3>Filters</h3>
-        <fieldset>
-          <legend>Camper form</legend>
-          <label>
-            <input type="radio" name="form" value={"alcove"} />
-            Alcove
-          </label>
-          <label>
-            <input type="radio" name="form" value={"panel_van"} />
-            Panel Van
-          </label>
-          <label>
-            <input type="radio" name="form" value={"integrated"} />
-            Integrated
-          </label>
-          <label>
-            <input type="radio" name="form" value={"semi_integrated"} />
-            Semi Integrated
-          </label>
-        </fieldset>
-        <fieldset>
-          <legend>Engine</legend>
-          <label>
-            <input type="radio" name="engine" value={"diesel"} />
-            Diesel
-          </label>
-          <label>
-            <input type="radio" name="engine" value={"petrol"} />
-            Petrol
-          </label>
-          <label>
-            <input type="radio" name="engine" value={"hybrid"} />
-            Hybrid
-          </label>
-          <label>
-            <input type="radio" name="engine" value={"electric"} />
-            Electric
-          </label>
-        </fieldset>
-        <fieldset>
-          <legend>Transmission</legend>
-          <label>
-            <input type="radio" name="transmission" value={"automatic"} />
-            Automatic
-          </label>
-          <label>
-            <input type="radio" name="transmission" value={"manual"} />
-            Manual
-          </label>
-        </fieldset>
+ <form className={css.form} onSubmit={handleSubmit}>
+  <label htmlFor="location" className={css.label}>
+    Location
+  </label>
+  <input
+    id="location"
+    className={css.input}
+    type="text"
+    name="location"
+    placeholder="City"
+  />
 
-        <button type="submit">Search</button>
-        <button type="reset" onClick={()=> setFilters(initialFilters)}>Clear filters</button>
-          </form>
+  <h2 className={css.heading}>Filters</h2>
+
+  <fieldset className={css.group}>
+    <legend className={css.legend}>Camper form</legend>
+    <label className={css.option}>
+      <input type="radio" name="form" value="alcove" />
+      Alcove
+    </label>
+    <label className={css.option}>
+      <input type="radio" name="form" value="panel_van" />
+      Panel Van
+    </label>
+    <label className={css.option}>
+      <input type="radio" name="form" value="integrated" />
+      Integrated
+    </label>
+    <label className={css.option}>
+      <input type="radio" name="form" value="semi_integrated" />
+      Semi Integrated
+    </label>
+  </fieldset>
+
+  <fieldset className={css.group}>
+    <legend className={css.legend}>Engine</legend>
+    <label className={css.option}>
+      <input type="radio" name="engine" value="diesel" />
+      Diesel
+    </label>
+    <label className={css.option}>
+      <input type="radio" name="engine" value="petrol" />
+      Petrol
+    </label>
+    <label className={css.option}>
+      <input type="radio" name="engine" value="hybrid" />
+      Hybrid
+    </label>
+    <label className={css.option}>
+      <input type="radio" name="engine" value="electric" />
+      Electric
+    </label>
+  </fieldset>
+
+  <fieldset className={css.group}>
+    <legend className={css.legend}>Transmission</legend>
+    <label className={css.option}>
+      <input type="radio" name="transmission" value="automatic" />
+      Automatic
+    </label>
+    <label className={css.option}>
+      <input type="radio" name="transmission" value="manual" />
+      Manual
+    </label>
+  </fieldset>
+
+  <button className={css.search} type="submit">
+    Search
+  </button>
+  <button
+    className={css.reset}
+    type="reset"
+    onClick={() => setFilters(initialFilters)}
+  >
+    Clear filters
+        </button>
+        </form>
           
+      <div className={css.results}>
       {isLoading && <p>Loading...</p>}
       {isError && <p>Something went wrong</p>}
       {!isError && !isLoading && campers.length===0 && <p>No campers found</p>}
-          <ul>
+          <ul className={css.list}>
         {campers.map((camper) => (
           <CamperCard key={camper.id} camper={camper}></CamperCard>
         ))}
@@ -137,7 +160,7 @@ export default function CamperList() {
         >
           {isFetchingNextPage ? "Loading" : "Load more"}
         </button>
-      )}
+      )}</div>
     </div>
   );
 }
