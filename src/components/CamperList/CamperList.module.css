@@ -69,12 +69,22 @@
 .search {
     background-color: var(--grey-green);
     color: var(--white);
+    transition: background-color var(--transition);
+}
+
+.search:hover, .search:focus{
+    background-color: var(--green-hover);
 }
 
 .reset {
     border: 1px solid var(--gray-light);
     background-color: var(--white);
     color: var(--main);
+    transition: border-color var(--transition);
+}
+
+.reset:hover, .reset:focus{
+    border-color: var(--green-hover);
 }
 
 .results {
