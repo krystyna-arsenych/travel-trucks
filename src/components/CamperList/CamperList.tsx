@@ -5,6 +5,8 @@ import CamperCard from "../CamperCard/CamperCard";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import css from "./CamperList.module.css";
+import { CiMap } from "react-icons/ci";
+import { MdClear } from "react-icons/md";
 
 const initialFilters = {
      location: "",
@@ -66,16 +68,11 @@ export default function CamperList() {
     <div className={css.container}>
       
  <form className={css.form} onSubmit={handleSubmit}>
-  <label htmlFor="location" className={css.label}>
-    Location
-  </label>
-  <input
-    id="location"
-    className={css.input}
-    type="text"
-    name="location"
-    placeholder="City"
-  />
+ <label htmlFor="location" className={css.label}>Location</label>
+<div className={css.field}>
+          <CiMap size={20} className={css.icon} />
+  <input id="location" className={css.input} type="text" name="location" placeholder="City" />
+</div>
 
   <h2 className={css.heading}>Filters</h2>
 
@@ -138,7 +135,7 @@ export default function CamperList() {
     className={css.reset}
     type="reset"
     onClick={() => setFilters(initialFilters)}
-  >
+  ><MdClear size={24} className={css.iconReset}/>
     Clear filters
         </button>
         </form>

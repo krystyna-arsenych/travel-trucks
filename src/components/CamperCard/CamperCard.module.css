@@ -41,6 +41,13 @@
     margin-top: 8px;
     margin-bottom: 24px;
     color: var(--main);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.icon{
+    flex-shrink: 0;
 }
 
 .desc {
@@ -62,7 +69,10 @@
     white-space: nowrap;
     font-weight: 500;
     color: var(--main);
-    mix-blend-mode: multiply
+    mix-blend-mode: multiply;
+    display: flex;
+    align-items: center;
+    gap: 2px;
 }
 
 .link {
@@ -73,4 +83,15 @@
     font-weight: 500;
     letter-spacing: -0.01em;
     color: var(--white);
+    transition: background-color var(--transition);
+}
+
+.link:hover,
+.link:focus{
+background-color: var(--green-hover);
+}
+
+.star{
+    color: var(--rating);
+    flex-shrink: 0;
 }
