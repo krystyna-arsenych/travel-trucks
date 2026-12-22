@@ -2,6 +2,7 @@
 
 import { getCampers } from "@/src/lib/api";
 import CamperCard from "../CamperCard/CamperCard";
+import Loader from "../Loader/Loader";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import css from "./CamperList.module.css";
@@ -141,7 +142,11 @@ export default function CamperList() {
         </form>
           
       <div className={css.results}>
-      {isLoading && <p>Loading...</p>}
+      {isLoading && (
+  <div className={css.overlay}>
+    <Loader />
+  </div>
+)}
       {isError && <p>Something went wrong</p>}
       {!isError && !isLoading && campers.length===0 && <p>No campers found</p>}
           <ul className={css.list}>
